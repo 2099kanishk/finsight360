@@ -1,0 +1,214 @@
+{
+  "apex_infra": {
+    "id": "apex_infra",
+    "name": "Apex Infra Projects Private Limited",
+    "cin": "U45200DL2016PTC298411",
+    "pan": "AABCA1234F",
+    "gstin": "07AABCA1234F1Z5",
+    "incorporation_year": 2016,
+    "registered_address": "Plot 42, Okhla Industrial Area Phase-III, New Delhi 110020",
+    "sector": "Infrastructure & Highway Construction",
+    "nic_code": "42101",
+    "facility_requested": {
+      "type": "Term Loan (Equipment Finance)",
+      "amount_cr": 15.00,
+      "tenor_months": 36,
+      "purpose": "Procurement of specialized asphalt paving machinery for NHAI contracts"
+    },
+    "promoters": [
+      {
+        "name": "Vikramaditya Malhotra",
+        "din": "07182931",
+        "designation": "Managing Director",
+        "equity_share_pct": 58.5
+      },
+      {
+        "name": "Sunita Malhotra",
+        "din": "07182945",
+        "designation": "Director (Finance)",
+        "equity_share_pct": 31.5
+      }
+    ],
+    "financials": {
+      "fy": "2025-26",
+      "revenue_cr": 84.50,
+      "revenue_prev_yr_cr": 71.20,
+      "ebitda_cr": 15.20,
+      "ebit_cr": 12.80,
+      "pat_cr": 7.40,
+      "depreciation_cr": 2.40,
+      "interest_expense_cr": 3.90,
+      "total_debt_cr": 22.50,
+      "tangible_net_worth_cr": 34.20,
+      "cash_and_equivalents_cr": 6.80,
+      "principal_repayment_cr": 4.00,
+      "collateral_valuation_cr": 28.50,
+      "collateral_type": "Industrial Freehold Land & Existing Heavy Fleet",
+      "cibil_cmr_rank": 2,
+      "dpd_max": 0
+    },
+    "gst_records": {
+      "gstr3b_annual_sales_cr": 84.50,
+      "gstr2a_annual_purchases_cr": 54.20,
+      "bank_total_credits_cr": 83.10,
+      "gst_filing_timeliness_pct": 100.0,
+      "itc_mismatch_pct": 2.1
+    },
+    "bank_records": {
+      "bank_name": "State Bank of India",
+      "account_no": "30981249811",
+      "bank_total_credits_cr": 83.10,
+      "monthly_average_balance_cr": 3.85,
+      "cheque_bounces_inward": 0,
+      "cheque_bounces_outward": 0,
+      "cash_deposit_ratio_pct": 1.2
+    },
+    "external_research": {
+      "mca21": {
+        "status": "Active",
+        "roc_filings_up_to_date": true,
+        "director_disqualifications": 0,
+        "sudden_director_exits": 0,
+        "unsatisfied_charges_count": 0,
+        "active_charges": [
+          { "charge_holder": "HDFC Bank", "amount_cr": 10.0, "status": "Regular Working Capital" }
+        ]
+      },
+      "ecourts_njdg": {
+        "active_lawsuits": 0,
+        "sec_138_cheque_bounce_cases": 0,
+        "nclt_insolvency_petitions": 0,
+        "tax_dispute_amount_cr": 0.0
+      },
+      "adverse_news": {
+        "sentiment_score": 0.85,
+        "mentions_count": 4,
+        "headlines": [
+          "Apex Infra bags ₹120 Cr highway widening project in Madhya Pradesh",
+          "NHAI commends Apex Infra for timely execution of bypass corridor"
+        ],
+        "adverse_flags_detected": false
+      },
+      "sector_outlook": {
+        "sentiment": "Positive",
+        "risk_rating": "Low",
+        "description": "Government infrastructure capex allocation under Union Budget up 11%; steady contract execution pipeline across national expressways."
+      }
+    },
+    "qualitative_notes": {
+      "site_visit_date": "2026-11-15",
+      "officer_name": "R. K. Verma (Chief Credit Officer)",
+      "inspection_location": "Equipment Yard & Hot-Mix Plant, Sonipat",
+      "capacity_utilization_pct": 82,
+      "management_assessment": "Promoter demonstrated in-depth engineering knowledge. Order book is verified with confirmed NHAI work orders. Labour relations healthy.",
+      "raw_materials_observed": "Adequate bitumen and aggregates inventory on-site matching 45 days of project schedules."
+    }
+  },
+  "maya_steels": {
+    "id": "maya_steels",
+    "name": "Maya Steels & Tubes Limited",
+    "cin": "L27100MH2012PLC231567",
+    "pan": "AAFCM9876K",
+    "gstin": "27AAFCM9876K1Z1",
+    "incorporation_year": 2012,
+    "registered_address": "Building 5, MIDC Industrial Estate, Taloja, Navi Mumbai 410208",
+    "sector": "Secondary Steel Manufacturing & Billets",
+    "nic_code": "24109",
+    "facility_requested": {
+      "type": "Working Capital Cash Credit (Enhancement)",
+      "amount_cr": 25.00,
+      "tenor_months": 12,
+      "purpose": "Working capital requirement for raw material inventory and sponge iron procurement"
+    },
+    "promoters": [
+      {
+        "name": "Rajesh Kumar Agrawal",
+        "din": "03194821",
+        "designation": "Chairman & Managing Director",
+        "equity_share_pct": 42.0
+      },
+      {
+        "name": "Dinesh Singhania",
+        "din": "05281944",
+        "designation": "Whole-time Director",
+        "equity_share_pct": 21.0
+      }
+    ],
+    "financials": {
+      "fy": "2025-26",
+      "revenue_cr": 72.00,
+      "revenue_prev_yr_cr": 70.80,
+      "ebitda_cr": 5.40,
+      "ebit_cr": 3.80,
+      "pat_cr": 0.95,
+      "depreciation_cr": 1.60,
+      "interest_expense_cr": 4.30,
+      "total_debt_cr": 44.00,
+      "tangible_net_worth_cr": 14.50,
+      "cash_and_equivalents_cr": 0.85,
+      "principal_repayment_cr": 1.80,
+      "collateral_valuation_cr": 18.00,
+      "collateral_type": "Factory Shed on MIDC Leasehold Plot & Hypothecation of Stock",
+      "cibil_cmr_rank": 7,
+      "dpd_max": 68
+    },
+    "gst_records": {
+      "gstr3b_annual_sales_cr": 72.00,
+      "gstr2a_annual_purchases_cr": 9.20,
+      "bank_total_credits_cr": 26.50,
+      "gst_filing_timeliness_pct": 68.0,
+      "itc_mismatch_pct": 48.5
+    },
+    "bank_records": {
+      "bank_name": "Punjab National Bank",
+      "account_no": "081290310023",
+      "bank_total_credits_cr": 26.50,
+      "monthly_average_balance_cr": 0.42,
+      "cheque_bounces_inward": 4,
+      "cheque_bounces_outward": 14,
+      "cash_deposit_ratio_pct": 14.8
+    },
+    "external_research": {
+      "mca21": {
+        "status": "Active (Under Scrutiny)",
+        "roc_filings_up_to_date": false,
+        "director_disqualifications": 0,
+        "sudden_director_exits": 2,
+        "unsatisfied_charges_count": 1,
+        "active_charges": [
+          { "charge_holder": "Punjab National Bank", "amount_cr": 28.0, "status": "Overdue / Stressed" },
+          { "charge_holder": "Kotak Mahindra Bank", "amount_cr": 16.0, "status": "Working Capital" }
+        ]
+      },
+      "ecourts_njdg": {
+        "active_lawsuits": 5,
+        "sec_138_cheque_bounce_cases": 3,
+        "nclt_insolvency_petitions": 1,
+        "tax_dispute_amount_cr": 3.85
+      },
+      "adverse_news": {
+        "sentiment_score": 0.18,
+        "mentions_count": 7,
+        "headlines": [
+          "State GST enforcement wing investigates suspected ₹45 Cr circular invoicing ring in Taloja steel hub",
+          "Operational vendor files Section 9 IBC petition against Maya Steels over unpaid dues of ₹3.2 Cr",
+          "Independent auditor resigns citing inadequate reconciliation of trade receivables"
+        ],
+        "adverse_flags_detected": true
+      },
+      "sector_outlook": {
+        "sentiment": "Negative",
+        "risk_rating": "High",
+        "description": "Secondary steel induction furnace units facing margin contraction from surging scrap metal costs and power tariff hikes."
+      }
+    },
+    "qualitative_notes": {
+      "site_visit_date": "2026-11-18",
+      "officer_name": "A. K. Sharma (Senior Risk Manager)",
+      "inspection_location": "Taloja Rolling Mill & Furnace, Navi Mumbai",
+      "capacity_utilization_pct": 35,
+      "management_assessment": "Only 1 of 3 electric induction furnaces active during surprise 11:30 AM visit. Disgruntled floor workers reported 2 months delayed wages. Promoters evasive regarding trade debtor aging.",
+      "raw_materials_observed": "Negligible raw sponge iron and scrap billet inventory on factory floor, inconsistent with declared ₹72 Cr annual turnover."
+    }
+  }
+}

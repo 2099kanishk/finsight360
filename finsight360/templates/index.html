@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinSight360 | Explainable AI Credit Appraisal Engine</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display for serif headings, Inter for clean numbers/body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            warm: {
+              50: '#FDFCF9',
+              100: '#F7F4EC',
+              150: '#F1ECE0',
+              200: '#E8E1D1',
+              300: '#D5CBB5',
+              400: '#B0A289',
+              500: '#7B6C54',
+              700: '#4D4030',
+              800: '#342B1E',
+              900: '#1F1912',
+            },
+            espresso: {
+              DEFAULT: '#2E2016',
+              light: '#422F22',
+              dark: '#1D130C',
+            },
+            cognac: '#875128',
+            sandstone: '#EAE4D6',
+            sage: {
+              bg: '#EFF5F0',
+              text: '#225530',
+              border: '#C5DEC9'
+            },
+            terracotta: {
+              bg: '#FDF2F2',
+              text: '#8E2822',
+              border: '#F8C8C8'
+            },
+            amberstate: {
+              bg: '#FEF7ED',
+              text: '#7E4C14',
+              border: '#F5DEBE'
+            }
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EC;
+      color: #1F1912;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #F1ECE0;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #D5CBB5;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col custom-scrollbar">
+
+  <!-- TOP INSTITUTIONAL HEADER -->
+  <header class="border-b border-warm-200 bg-warm-100/90 backdrop-blur sticky top-0 z-30 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-sm bg-espresso flex items-center justify-center text-warm-50 font-display font-bold text-lg shadow-sm">
+          FS
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="font-display font-bold text-xl tracking-wide text-espresso">FinSight360</h1>
+            <span class="px-2 py-0.5 text-[10px] tracking-wider uppercase font-semibold rounded bg-sandstone border border-warm-300 text-warm-800">
+              Credit Appraisal Engine
+            </span>
+          </div>
+          <p class="text-xs text-warm-500 font-serif italic">Explainable Multi-Agent AI Underwriting | Mid-Corporate Segment (₹50L – ₹500Cr)</p>
+        </div>
+      </div>
+
+      <!-- Header Meta Tags -->
+      <div class="flex items-center space-x-6 text-xs text-warm-700">
+        <div class="hidden sm:block text-right">
+          <p class="font-medium text-espresso">Institutional Credit Review</p>
+          <p class="text-[11px] text-warm-500">G.L. Bajaj IT • AKTU BIT-753 Prototype</p>
+        </div>
+        <div class="h-8 w-px bg-warm-200 hidden sm:block"></div>
+        <div class="flex items-center space-x-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-700 animate-pulse"></span>
+          <span class="font-medium">Engine Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CASE SELECTION & CONTROLS BAR -->
+  <section class="bg-warm-150 border-b border-warm-200 px-6 py-3">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <!-- Case Selector Pills -->
+      <div class="flex items-center space-x-2">
+        <span class="text-xs uppercase tracking-wider font-semibold text-warm-700 mr-2">Select Loan File:</span>
+        <button id="btn-case-apex" onclick="switchCase('apex_infra')"
+          class="px-4 py-2 text-xs font-medium rounded transition border border-espresso bg-espresso text-warm-50 shadow-sm flex items-center space-x-2">
+          <span>Apex Infra Projects Ltd</span>
+          <span class="text-[10px] opacity-80">(Healthy • ₹15 Cr)</span>
+        </button>
+        <button id="btn-case-maya" onclick="switchCase('maya_steels')"
+          class="px-4 py-2 text-xs font-medium rounded transition border border-warm-300 bg-warm-50 text-warm-900 hover:bg-sandstone flex items-center space-x-2">
+          <span>Maya Steels & Tubes Ltd</span>
+          <span class="text-[10px] text-terracotta-text font-semibold">(Circular Anomaly • ₹25 Cr)</span>
+        </button>
+      </div>
+
+      <!-- Action Button -->
+      <div class="flex items-center space-x-3">
+        <button id="btn-run-appraisal" onclick="executeAppraisal()"
+          class="px-5 py-2.5 bg-cognac hover:bg-[#6e4120] text-warm-50 text-xs font-semibold uppercase tracking-wider rounded shadow transition flex items-center space-x-2">
+          <svg id="spinner" class="animate-spin -ml-1 mr-2 h-4 w-4 text-white hidden" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span id="btn-text">Execute Multi-Agent Appraisal</span>
+        </button>
+        <a id="btn-download-cam" href="#" target="_blank"
+          class="px-4 py-2.5 bg-warm-50 hover:bg-sandstone text-espresso border border-warm-300 text-xs font-semibold rounded shadow-sm transition hidden items-center space-x-1.5">
+          <svg class="w-4 h-4 text-cognac" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <span>Download CAM (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPRAISAL WORKSPACE -->
+  <main class="max-w-7xl mx-auto px-6 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- LEFT COLUMN: BORROWER PROFILE & INPUTS (4 COLS) -->
+    <div class="lg:col-span-5 space-y-6">
+
+      <!-- Borrower Summary Card -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm">
+        <div class="flex items-start justify-between border-b border-warm-200 pb-3">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-warm-500">Corporate Entity</span>
+            <h2 id="card-company-name" class="font-serif font-bold text-lg text-espresso mt-0.5">Apex Infra Projects Private Limited</h2>
+            <p id="card-company-cin" class="text-xs text-warm-500 font-mono mt-0.5">CIN: U45200DL2016PTC298411</p>
+          </div>
+          <span id="card-sector-badge" class="px-2.5 py-1 text-[11px] font-medium rounded bg-warm-150 border border-warm-300 text-warm-800">
+            Infrastructure (NIC: 42101)
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-4 text-xs">
+          <div>
+            <p class="text-warm-500 text-[11px]">Requested Facility</p>
+            <p id="card-facility" class="font-semibold text-espresso text-sm mt-0.5">₹15.00 Cr Term Loan</p>
+            <p id="card-tenor" class="text-[11px] text-warm-500">Tenor: 36 Months</p>
+          </div>
+          <div>
+            <p class="text-warm-500 text-[11px]">Reported Turnover (FY26)</p>
+            <p id="card-turnover" class="font-semibold text-espresso text-sm mt-0.5">₹84.50 Cr</p>
+            <p id="card-ebitda" class="text-[11px] text-warm-500">EBITDA: ₹15.20 Cr (18%)</p>
+          </div>
+          <div>
+            <p class="text-warm-500 text-[11px]">Tangible Net Worth</p>
+            <p id="card-tnw" class="font-semibold text-espresso mt-0.5">₹34.20 Cr</p>
+          </div>
+          <div>
+            <p class="text-warm-500 text-[11px]">Collateral Valuation</p>
+            <p id="card-collateral" class="font-semibold text-espresso mt-0.5">₹28.50 Cr (1.9x)</p>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-warm-200">
+          <p class="text-[11px] text-warm-500">Promoters / Directors:</p>
+          <div id="card-promoters" class="text-xs text-espresso mt-1 font-medium space-y-0.5">
+            <!-- Dynamic promoters -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Triangulation Preview Card -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-warm-200 pb-2">
+          <h3 class="text-xs uppercase tracking-wider font-semibold text-warm-700">Uploaded Primary Documents</h3>
+          <span class="text-[10px] text-warm-500 font-mono">3 Verified Files</span>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex items-center justify-between p-2.5 rounded bg-warm-100 border border-warm-200">
+            <div class="flex items-center space-x-2">
+              <span class="text-cognac font-bold">PDF</span>
+              <div>
+                <p class="font-medium text-espresso">Audited Financial Statements FY26</p>
+                <p class="text-[10px] text-warm-500">Balance Sheet, P&L, Debt Schedules</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-sage-text font-semibold">Parsed</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded bg-warm-100 border border-warm-200">
+            <div class="flex items-center space-x-2">
+              <span class="text-cognac font-bold">GST</span>
+              <div>
+                <p class="font-medium text-espresso">GST Returns (GSTR-3B vs GSTR-2A)</p>
+                <p class="text-[10px] text-warm-500">12 Monthly Cycles Reconciled</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-sage-text font-semibold">Matched</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded bg-warm-100 border border-warm-200">
+            <div class="flex items-center space-x-2">
+              <span class="text-cognac font-bold">XLS</span>
+              <div>
+                <p class="font-medium text-espresso">Operating Bank Statements (SBI / PNB)</p>
+                <p class="text-[10px] text-warm-500">365-day Credit & Cheque Inflows</p>
+              </div>
+            </div>
+            <span class="text-[10px] text-sage-text font-semibold">Audited</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Qualitative Field Notes & On-Site Inspection Input -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-warm-200 pb-2">
+          <h3 class="text-xs uppercase tracking-wider font-semibold text-warm-700">Credit Officer Field Verification</h3>
+          <span class="text-[10px] text-cognac font-medium">Interactive Override</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center text-xs mb-1">
+            <label class="text-warm-700 font-medium">Physical Plant Capacity Utilization:</label>
+            <span id="label-capacity-val" class="font-bold text-espresso font-mono text-sm">82%</span>
+          </div>
+          <input type="range" id="input-capacity" min="15" max="100" value="82"
+            oninput="document.getElementById('label-capacity-val').innerText = this.value + '%'"
+            class="w-full h-1.5 bg-warm-200 rounded-lg appearance-none cursor-pointer accent-espresso">
+          <div class="flex justify-between text-[10px] text-warm-500 mt-1">
+            <span>Critical (&lt;45%)</span>
+            <span>Moderate (50-70%)</span>
+            <span>Optimal (&gt;75%)</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-warm-700 mb-1">On-Site Officer Observations:</label>
+          <textarea id="input-notes" rows="3"
+            class="w-full text-xs p-2.5 bg-warm-100 border border-warm-300 rounded focus:outline-none focus:border-espresso text-espresso custom-scrollbar"></textarea>
+          <p class="text-[10px] text-warm-500 mt-1 italic">Officer observations directly modulate the Conditions & Operational Risk score.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE APPRAISAL RESULTS (7 COLS) -->
+    <div class="lg:col-span-7 space-y-6">
+
+      <!-- TOP DECISION & SCORE KPI BANNER -->
+      <div id="results-banner" class="bg-warm-50 border border-warm-200 rounded p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-4 border-b border-warm-200 gap-4">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-warm-500">Appraisal Recommendation</span>
+            <div class="flex items-center space-x-3 mt-1">
+              <span id="badge-decision" class="px-3 py-1 rounded text-xs font-bold tracking-wide uppercase bg-sage-bg text-sage-text border border-sage-border">
+                APPROVED
+              </span>
+              <span id="val-interest" class="text-xs font-semibold text-warm-700">@ 10.85% p.a. (36 Mo)</span>
+            </div>
+          </div>
+
+          <!-- Score Dial -->
+          <div class="text-right">
+            <span class="text-[10px] uppercase tracking-wider font-semibold text-warm-500">FinSight360 Score</span>
+            <div class="flex items-baseline justify-end space-x-1 mt-0.5">
+              <span id="val-score" class="font-serif font-bold text-3xl text-espresso">86.0</span>
+              <span class="text-xs text-warm-500">/ 100</span>
+            </div>
+            <p id="label-score-threshold" class="text-[10px] text-warm-500 font-mono">Sanction Benchmark: 60</p>
+          </div>
+        </div>
+
+        <!-- Sanction Detail Summary -->
+        <div class="pt-4 text-xs">
+          <p class="font-medium text-espresso mb-1">Sanction Summary:</p>
+          <p id="val-summary" class="text-warm-700 leading-relaxed font-serif">
+            Sanction of ₹15.00 Cr recommended @ 10.85% p.a. backed by strong DSCR cash flow buffer and concordant GST-to-bank triangulation.
+          </p>
+        </div>
+      </div>
+
+      <!-- PILLAR 1: FRAUD & GST x BANKING TRIANGULATION -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-warm-200 pb-2">
+          <div>
+            <h3 class="font-serif font-bold text-sm text-espresso">Pillar 1: Data Ingestor & GST × Banking Triangulation</h3>
+            <p class="text-[11px] text-warm-500">Circular trading detection & revenue concordance audit</p>
+          </div>
+          <span id="badge-pillar1-status" class="px-2 py-0.5 text-[10px] font-semibold rounded bg-sage-bg text-sage-text border border-sage-border uppercase">
+            CONCORDANT
+          </span>
+        </div>
+
+        <!-- Triangulation Metrics Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-2.5 rounded bg-warm-100 border border-warm-200">
+            <p class="text-[10px] text-warm-500">GSTR-3B Sales</p>
+            <p id="m-sales-3b" class="font-semibold text-espresso mt-0.5 font-mono">₹84.50 Cr</p>
+          </div>
+          <div class="p-2.5 rounded bg-warm-100 border border-warm-200">
+            <p class="text-[10px] text-warm-500">GSTR-2A Purchases</p>
+            <p id="m-purchases-2a" class="font-semibold text-espresso mt-0.5 font-mono">₹54.20 Cr</p>
+          </div>
+          <div class="p-2.5 rounded bg-warm-100 border border-warm-200">
+            <p class="text-[10px] text-warm-500">Bank Total Credits</p>
+            <p id="m-bank-credits" class="font-semibold text-espresso mt-0.5 font-mono">₹83.10 Cr</p>
+          </div>
+          <div class="p-2.5 rounded bg-warm-100 border border-warm-200">
+            <p class="text-[10px] text-warm-500">Turnover Gap</p>
+            <p id="m-turnover-gap" class="font-semibold text-espresso mt-0.5 font-mono">1.6%</p>
+          </div>
+        </div>
+
+        <!-- Generated Flags List -->
+        <div class="space-y-2 pt-2">
+          <p class="text-[11px] font-semibold text-warm-700 uppercase tracking-wide">Automated Discrepancy & Statutory Flags:</p>
+          <div id="list-pillar1-flags" class="space-y-2">
+            <!-- Dynamic Flags injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 2: MULTI-AGENT RESEARCH & QUALITATIVE VERIFICATION -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm space-y-4">
+        <div class="border-b border-warm-200 pb-2">
+          <h3 class="font-serif font-bold text-sm text-espresso">Pillar 2: Autonomous Multi-Agent Deep Research</h3>
+          <p class="text-[11px] text-warm-500">Public registry, judicial litigation, news sentiment, and on-site evidence</p>
+        </div>
+
+        <div id="grid-pillar2-agents" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <!-- MCA21 Agent Card -->
+          <div id="card-agent-mca" class="p-3 rounded bg-warm-100 border border-warm-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso text-[11px]">MCA21 Corporate Registry</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-warm-200 font-mono text-warm-800">mca.gov.in</span>
+            </div>
+            <p id="mca-headline" class="font-medium text-espresso text-xs">Clean Corporate Registry Standing</p>
+            <p id="mca-detail" class="text-[11px] text-warm-500">All ROC returns up to date. Zero unsatisfied charges.</p>
+          </div>
+
+          <!-- e-Courts NJDG Agent Card -->
+          <div id="card-agent-ecourts" class="p-3 rounded bg-warm-100 border border-warm-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso text-[11px]">e-Courts / NJDG Judicial</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-warm-200 font-mono text-warm-800">njdg.gov.in</span>
+            </div>
+            <p id="ecourts-headline" class="font-medium text-espresso text-xs">Zero Pending Litigation</p>
+            <p id="ecourts-detail" class="text-[11px] text-warm-500">0 Section 138 cheque bounce or IBC insolvency petitions.</p>
+          </div>
+
+          <!-- News Sentiment Agent Card -->
+          <div id="card-agent-news" class="p-3 rounded bg-warm-100 border border-warm-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso text-[11px]">Public Media & News Scrutiny</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-warm-200 font-mono text-warm-800">Tavily / News</span>
+            </div>
+            <p id="news-headline" class="font-medium text-espresso text-xs">Positive Sentiment (0.85/1.0)</p>
+            <p id="news-detail" class="text-[11px] text-warm-500">No adverse regulatory mentions, NPA, or ED raids detected.</p>
+          </div>
+
+          <!-- Sector & Regulatory Agent Card -->
+          <div id="card-agent-sector" class="p-3 rounded bg-warm-100 border border-warm-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-espresso text-[11px]">RBI Sectoral Outlook</span>
+              <span class="text-[9px] px-1.5 py-0.5 rounded bg-warm-200 font-mono text-warm-800">RBI Bulletins</span>
+            </div>
+            <p id="sector-headline" class="font-medium text-espresso text-xs">Favorable Industry Tailwinds</p>
+            <p id="sector-detail" class="text-[11px] text-warm-500">Government infrastructure priority capex allocation up 11%.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILLAR 3: 5 Cs SCORECARD & FINANCIAL RATIOS -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm space-y-4">
+        <div class="border-b border-warm-200 pb-2 flex justify-between items-center">
+          <div>
+            <h3 class="font-serif font-bold text-sm text-espresso">Pillar 3: The 5 Cs of Credit Scorecard</h3>
+            <p class="text-[11px] text-warm-500">Weighted feature mapping across Character, Capacity, Capital, Collateral, Conditions</p>
+          </div>
+        </div>
+
+        <!-- 5 Cs Bars -->
+        <div class="space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between font-medium mb-1">
+              <span class="text-espresso">Character (MCA, e-Courts, CIBIL CMR)</span>
+              <span id="score-char" class="font-mono text-warm-700">18.0 / 20.0</span>
+            </div>
+            <div class="w-full bg-warm-200 h-2 rounded-full overflow-hidden">
+              <div id="bar-char" class="bg-espresso h-full transition-all duration-500" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between font-medium mb-1">
+              <span class="text-espresso">Capacity (DSCR, ICR, Cash Flow)</span>
+              <span id="score-cap" class="font-mono text-warm-700">26.0 / 30.0</span>
+            </div>
+            <div class="w-full bg-warm-200 h-2 rounded-full overflow-hidden">
+              <div id="bar-cap" class="bg-espresso h-full transition-all duration-500" style="width: 86%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between font-medium mb-1">
+              <span class="text-espresso">Capital (Debt/Equity, Net Worth)</span>
+              <span id="score-capital" class="font-mono text-warm-700">17.0 / 20.0</span>
+            </div>
+            <div class="w-full bg-warm-200 h-2 rounded-full overflow-hidden">
+              <div id="bar-capital" class="bg-espresso h-full transition-all duration-500" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between font-medium mb-1">
+              <span class="text-espresso">Collateral (Asset Coverage Ratio)</span>
+              <span id="score-coll" class="font-mono text-warm-700">12.0 / 15.0</span>
+            </div>
+            <div class="w-full bg-warm-200 h-2 rounded-full overflow-hidden">
+              <div id="bar-coll" class="bg-espresso h-full transition-all duration-500" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between font-medium mb-1">
+              <span class="text-espresso">Conditions (Sector & Qualitative Site Visit)</span>
+              <span id="score-cond" class="font-mono text-warm-700">13.0 / 15.0</span>
+            </div>
+            <div class="w-full bg-warm-200 h-2 rounded-full overflow-hidden">
+              <div id="bar-cond" class="bg-espresso h-full transition-all duration-500" style="width: 86%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHAP WATERFALL CHART & EXPLAINABILITY ATTRIBUTION -->
+      <div class="bg-warm-50 border border-warm-200 rounded p-5 shadow-sm space-y-4">
+        <div class="border-b border-warm-200 pb-2">
+          <h3 class="font-serif font-bold text-sm text-espresso">SHAP Explainability Waterfall (Attribution Breakdown)</h3>
+          <p class="text-[11px] text-warm-500">Decomposing the model output: Baseline 52.0 → Final Score with exact positive & negative factors</p>
+        </div>
+
+        <!-- Rendered Waterfall Image -->
+        <div class="border border-warm-200 rounded p-2 bg-warm-100 flex items-center justify-center">
+          <img id="img-shap-chart" src="/static/apex_infra_shap_waterfall.png" alt="SHAP Waterfall" class="w-full rounded shadow-sm">
+        </div>
+
+        <!-- Factor Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border border-warm-200">
+            <thead class="bg-warm-150 text-warm-800 uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="p-2 border-b border-warm-200">Feature</th>
+                <th class="p-2 border-b border-warm-200">Observed Value</th>
+                <th class="p-2 border-b border-warm-200">Contribution</th>
+                <th class="p-2 border-b border-warm-200">Regulatory / Credit Rationale</th>
+              </tr>
+            </thead>
+            <tbody id="table-shap-factors" class="divide-y divide-warm-200">
+              <!-- Injected dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-warm-200 bg-warm-100 py-6 px-6 mt-12 text-center text-xs text-warm-500">
+    <p class="font-serif italic">FinSight360: An Explainable Multi-Agent AI Credit Appraisal System for Corporate Lending</p>
+    <p class="text-[11px] text-warm-700 mt-1">GL Bajaj Institute of Technology & Management • Department of Information Technology • AKTU 2026-27</p>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    let currentCaseId = 'apex_infra';
+    let casesCache = {};
+
+    async function loadInitialData() {
+      try {
+        const res = await fetch('/api/cases/apex_infra');
+        const data = await res.json();
+        casesCache['apex_infra'] = data;
+        populateProfile(data);
+        executeAppraisal();
+      } catch (err) {
+        console.error("Failed to load initial case", err);
+      }
+    }
+
+    async function switchCase(caseId) {
+      currentCaseId = caseId;
+      document.getElementById('btn-case-apex').className = caseId === 'apex_infra' 
+        ? "px-4 py-2 text-xs font-medium rounded transition border border-espresso bg-espresso text-warm-50 shadow-sm flex items-center space-x-2"
+        : "px-4 py-2 text-xs font-medium rounded transition border border-warm-300 bg-warm-50 text-warm-900 hover:bg-sandstone flex items-center space-x-2";
+      
+      document.getElementById('btn-case-maya').className = caseId === 'maya_steels' 
+        ? "px-4 py-2 text-xs font-medium rounded transition border border-espresso bg-espresso text-warm-50 shadow-sm flex items-center space-x-2"
+        : "px-4 py-2 text-xs font-medium rounded transition border border-warm-300 bg-warm-50 text-warm-900 hover:bg-sandstone flex items-center space-x-2";
+
+      try {
+        const res = await fetch(`/api/cases/${caseId}`);
+        const data = await res.json();
+        casesCache[caseId] = data;
+        populateProfile(data);
+        executeAppraisal();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function populateProfile(data) {
+      document.getElementById('card-company-name').innerText = data.name;
+      document.getElementById('card-company-cin').innerText = `CIN: ${data.cin} | PAN: ${data.pan}`;
+      document.getElementById('card-sector-badge').innerText = `${data.sector} (NIC: ${data.nic_code})`;
+      document.getElementById('card-facility').innerText = `₹${data.facility_requested.amount_cr.toFixed(2)} Cr ${data.facility_requested.type}`;
+      document.getElementById('card-tenor').innerText = `Tenor: ${data.facility_requested.tenor_months} Mo`;
+      document.getElementById('card-turnover').innerText = `₹${data.financials.revenue_cr.toFixed(2)} Cr`;
+      document.getElementById('card-ebitda').innerText = `EBITDA: ₹${data.financials.ebitda_cr.toFixed(2)} Cr`;
+      document.getElementById('card-tnw').innerText = `₹${data.financials.tangible_net_worth_cr.toFixed(2)} Cr`;
+      document.getElementById('card-collateral').innerText = `₹${data.financials.collateral_valuation_cr.toFixed(2)} Cr (${(data.financials.collateral_valuation_cr/data.facility_requested.amount_cr).toFixed(2)}x)`;
+
+      const promDiv = document.getElementById('card-promoters');
+      promDiv.innerHTML = data.promoters.map(p => `<div>• ${p.name} (${p.designation}, DIN: ${p.din}) — ${p.equity_share_pct}%</div>`).join('');
+
+      // Field notes
+      document.getElementById('input-capacity').value = data.qualitative_notes.capacity_utilization_pct;
+      document.getElementById('label-capacity-val').innerText = data.qualitative_notes.capacity_utilization_pct + '%';
+      document.getElementById('input-notes').value = data.qualitative_notes.management_assessment;
+    }
+
+    async function executeAppraisal() {
+      const btn = document.getElementById('btn-run-appraisal');
+      const spinner = document.getElementById('spinner');
+      const btnText = document.getElementById('btn-text');
+
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      btnText.innerText = "Appraising...";
+
+      const capVal = parseFloat(document.getElementById('input-capacity').value);
+      const notesVal = document.getElementById('input-notes').value;
+
+      try {
+        const response = await fetch('/api/appraise', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            case_id: currentCaseId,
+            capacity_utilization_override: capVal,
+            qualitative_notes_override: notesVal
+          })
+        });
+
+        const res = await response.json();
+        renderAppraisalResults(res);
+      } catch (err) {
+        console.error("Appraisal execution failed:", err);
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        btnText.innerText = "Execute Multi-Agent Appraisal";
+      }
+    }
+
+    function renderAppraisalResults(data) {
+      const p3 = data.pillar3_appraisal;
+      const p1 = data.pillar1_ingestion;
+      const p2 = data.pillar2_research;
+
+      // Decision Badge
+      const dBadge = document.getElementById('badge-decision');
+      dBadge.innerText = p3.decision.replace(/_/g, ' ');
+      if (p3.decision === 'APPROVED') {
+        dBadge.className = "px-3 py-1 rounded text-xs font-bold tracking-wide uppercase bg-sage-bg text-sage-text border border-sage-border";
+      } else if (p3.decision === 'REJECTED') {
+        dBadge.className = "px-3 py-1 rounded text-xs font-bold tracking-wide uppercase bg-terracotta-bg text-terracotta-text border border-terracotta-border";
+      } else {
+        dBadge.className = "px-3 py-1 rounded text-xs font-bold tracking-wide uppercase bg-amberstate-bg text-amberstate-text border border-amberstate-border";
+      }
+
+      document.getElementById('val-score').innerText = p3.credit_score.toFixed(1);
+      document.getElementById('val-interest').innerText = p3.interest_rate_pct > 0 ? `@ ${p3.interest_rate_pct}% p.a. (Sanction: ₹${p3.sanction_amount_cr.toFixed(2)} Cr)` : '(Sanction: ₹0.00 Cr)';
+      document.getElementById('val-summary').innerText = p3.decision_summary;
+
+      // Pillar 1 Metrics
+      document.getElementById('m-sales-3b').innerText = `₹${p1.metrics.sales_3b_cr.toFixed(2)} Cr`;
+      document.getElementById('m-purchases-2a').innerText = `₹${p1.metrics.purchases_2a_cr.toFixed(2)} Cr`;
+      document.getElementById('m-bank-credits').innerText = `₹${p1.metrics.bank_credits_cr.toFixed(2)} Cr`;
+      document.getElementById('m-turnover-gap').innerText = `${p1.metrics.turnover_divergence_pct}%`;
+
+      const p1Badge = document.getElementById('badge-pillar1-status');
+      p1Badge.innerText = p1.overall_status.replace(/_/g, ' ');
+      p1Badge.className = p1.overall_status === 'CONCORDANT'
+        ? "px-2 py-0.5 text-[10px] font-semibold rounded bg-sage-bg text-sage-text border border-sage-border uppercase"
+        : "px-2 py-0.5 text-[10px] font-semibold rounded bg-terracotta-bg text-terracotta-text border border-terracotta-border uppercase";
+
+      // Flags
+      const flagsDiv = document.getElementById('list-pillar1-flags');
+      flagsDiv.innerHTML = p1.flags.map(f => {
+        const isCrit = f.severity === 'CRITICAL';
+        const isWarn = f.severity === 'HIGH' || f.severity === 'WARNING';
+        const colorCls = isCrit 
+          ? "bg-terracotta-bg text-terracotta-text border-terracotta-border" 
+          : (isWarn ? "bg-amberstate-bg text-amberstate-text border-amberstate-border" : "bg-sage-bg text-sage-text border-sage-border");
+        return `
+          <div class="p-2.5 rounded border ${colorCls} text-xs">
+            <div class="flex items-center justify-between font-bold">
+              <span>${f.title}</span>
+              <span class="text-[9px] uppercase tracking-wider px-1.5 py-0.2 rounded bg-white/70">${f.severity}</span>
+            </div>
+            <p class="mt-1 text-[11px]">${f.detail}</p>
+            <p class="mt-1 text-[9px] opacity-75 font-mono">${f.statutory_reference}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Pillar 2 Research
+      p2.findings.forEach(f => {
+        if (f.agent.includes("MCA21")) {
+          document.getElementById('mca-headline').innerText = f.headline;
+          document.getElementById('mca-detail').innerText = f.detail;
+        } else if (f.agent.includes("e-Courts")) {
+          document.getElementById('ecourts-headline').innerText = f.headline;
+          document.getElementById('ecourts-detail').innerText = f.detail;
+        } else if (f.agent.includes("News")) {
+          document.getElementById('news-headline').innerText = f.headline;
+          document.getElementById('news-detail').innerText = f.detail;
+        } else if (f.agent.includes("Sector")) {
+          document.getElementById('sector-headline').innerText = f.headline;
+          document.getElementById('sector-detail').innerText = f.detail;
+        }
+      });
+
+      // 5 Cs Scores & Progress Bars
+      const cs = p3.five_cs_scores;
+      const cmax = p3.five_cs_max;
+      document.getElementById('score-char').innerText = `${cs.character} / ${cmax.character}`;
+      document.getElementById('bar-char').style.width = `${(cs.character/cmax.character)*100}%`;
+
+      document.getElementById('score-cap').innerText = `${cs.capacity} / ${cmax.capacity}`;
+      document.getElementById('bar-cap').style.width = `${(cs.capacity/cmax.capacity)*100}%`;
+
+      document.getElementById('score-capital').innerText = `${cs.capital} / ${cmax.capital}`;
+      document.getElementById('bar-capital').style.width = `${(cs.capital/cmax.capital)*100}%`;
+
+      document.getElementById('score-coll').innerText = `${cs.collateral} / ${cmax.collateral}`;
+      document.getElementById('bar-coll').style.width = `${(cs.collateral/cmax.collateral)*100}%`;
+
+      document.getElementById('score-cond').innerText = `${cs.conditions} / ${cmax.conditions}`;
+      document.getElementById('bar-cond').style.width = `${(cs.conditions/cmax.conditions)*100}%`;
+
+      // SHAP Waterfall Image
+      const chartImg = document.getElementById('img-shap-chart');
+      chartImg.src = `${data.chart_url}?t=${new Date().getTime()}`;
+
+      // Factor Table
+      const fTable = document.getElementById('table-shap-factors');
+      fTable.innerHTML = p3.shap_factors.map(sf => {
+        const isPos = sf.contribution >= 0;
+        const color = isPos ? "text-sage-text font-bold" : "text-terracotta-text font-bold";
+        return `
+          <tr class="hover:bg-warm-100 transition">
+            <td class="p-2 font-medium text-espresso">${sf.feature}</td>
+            <td class="p-2 font-mono text-warm-700">${sf.value}</td>
+            <td class="p-2 font-mono ${color}">${isPos ? '+' : ''}${sf.contribution.toFixed(1)} pts</td>
+            <td class="p-2 text-warm-500 text-[11px]">${sf.reason}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // CAM Download Link
+      const camBtn = document.getElementById('btn-download-cam');
+      camBtn.href = data.cam_pdf_url;
+      camBtn.classList.remove('hidden');
+      camBtn.classList.add('inline-flex');
+    }
+
+    // Load on init
+    window.addEventListener('DOMContentLoaded', loadInitialData);
+  </script>
+</body>
+</html>
